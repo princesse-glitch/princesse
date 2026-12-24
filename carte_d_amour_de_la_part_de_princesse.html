@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un mot pour toi — De la part de Princesse</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Polices éditoriales & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#111111',
+            charcoal: '#161616',
+            gold: '#D4AF37',
+            goldSoft: '#E5C76B',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Palette & ambiance intime */
+    :root {
+      --bg-obsidian: #111111;
+      --gold: #D4AF37;
+      --gold-glow: rgba(212, 175, 55, 0.22);
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #F4EFE6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grain subtil & lueur dorée d'arrière-plan */
+    .ambient-bg {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(212, 175, 55, 0.12), transparent 52%),
+        radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.05), transparent 45%),
+        #111111;
+    }
+
+    .glass-card {
+      background: rgba(22, 22, 22, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 248, 220, 0.08);
+    }
+
+    .gold-border-glow {
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.28), 0 12px 36px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Animations fluides */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.35); }
+      50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+    }
+
+    @keyframes letterReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4.8s ease-in-out infinite;
+    }
+
+    .animate-seal-pulse {
+      animation: sealPulse 2.8s ease-in-out infinite;
+    }
+
+    .animate-letter-reveal {
+      animation: letterReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Tiroir / modale de réponse */
+    .drawer-backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Styles d'impression propres */
+    @media print {
+      body {
+        background: #111111 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #D4AF37 !important;
+        margin: 0 auto !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="ambient-bg font-sans selection:bg-[#D4AF37]/30 selection:text-[#F4EFE6]">
+  <!-- Conteneur principal -->
+  <main class="relative min-h-screen w-full flex flex-col items-center justify-center px-4 py-10 sm:px-6 sm:py-14">
+
+    <!-- Filigrane décoratif discret en haut -->
+    <header class="no-print mb-6 sm:mb-8 text-center">
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.35em] text-[#D4AF37]/80">
+        Édition Confidentielle
+      </p>
+    </header>
+
+    <!-- 1. ÉCRAN D'ENTRÉE : ENVELOPPE SCELLÉE -->
+    <section
+      id="envelope-screen"
+      aria-label="Enveloppe scellée"
+      class="w-full max-w-lg transition-all duration-700 ease-out"
+    >
+      <div class="glass-card rounded-3xl p-7 sm:p-11 text-center relative overflow-hidden">
+        <!-- Ligne dorée décorative -->
+        <div class="mx-auto mb-6 h-px w-20 bg-gradient-to-r from-transparent via-[#D4AF37]/70 to-transparent"></div>
+
+        <!-- Emblème botanique & couronne -->
+        <div class="animate-float-slow mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#D4AF37]/35 bg-[#D4AF37]/10 text-[#D4AF37]">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+            <path d="M4 17l2-9 6 4 6-4 2 9H4z" stroke-linejoin="round" />
+            <path d="M5 20h14" stroke-linecap="round" />
+            <circle cx="12" cy="6" r="1.2" fill="currentColor" />
+          </svg>
+        </div>
+
+        <p class="text-xs uppercase tracking-[0.28em] text-[#D4AF37]/75 mb-2">
+          Message privé
+        </p>
+        <h1 class="font-serif text-3xl sm:text-4xl font-normal text-[#F7F3EA] tracking-wide mb-3">
+          Une lettre t’attend
+        </h1>
+        <p class="text-sm text-[#CFC8BA]/80 max-w-sm mx-auto leading-relaxed mb-8">
+          Scellée pour toi seul(e). Prends un instant avant de briser le cachet.
+        </p>
+
+        <!-- Enveloppe stylisée avec sceau de cire doré -->
+        <div class="relative mx-auto mb-8 w-full max-w-xs rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-b from-[#1B1B1B] to-[#121212] p-7 shadow-inner">
+          <div class="flex flex-col items-center justify-center gap-3">
+            <div
+              class="animate-seal-pulse flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#E5C76B] via-[#D4AF37] to-[#9E7B1C] text-[#111111] shadow-lg"
+              title="Sceau doré"
+            >
+              <!-- Motif botanique discret -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 20V6" stroke-linecap="round" />
+                <path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5z" />
+                <path d="M12 11c3 0 5-2 5-5-3 0-5 2-5 5z" />
+              </svg>
+            </div>
+            <span class="font-serif italic text-base text-[#D4AF37]">
+              De la part de <span data-sender-label>Princesse</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Bouton d'ouverture -->
+        <button
+          id="open-letter-btn"
+          type="button"
+          class="group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#E5C76B] to-[#C69F28] px-8 py-3.5 text-sm font-medium tracking-wide text-[#111111] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_10px_30px_rgba(212,175,55,0.3)] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/60"
+        >
+          <span>Ouvrir le mot</span>
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. CARTE DE DÉCLARATION (RÉVÉLÉE À L'OUVERTURE) -->
+    <section
+      id="letter-screen"
+      aria-label="Lettre d'amour"
+      class="hidden w-full max-w-2xl"
+    >
+      <article class="print-card glass-card gold-border-glow rounded-3xl px-6 py-10 sm:px-14 sm:py-14 relative overflow-hidden">
+        <!-- Coins dorés subtils -->
+        <div class="pointer-events-none absolute top-4 left-4 h-6 w-6 border-t border-l border-[#D4AF37]/45 rounded-tl-md"></div>
+        <div class="pointer-events-none absolute top-4 right-4 h-6 w-6 border-t border-r border-[#D4AF37]/45 rounded-tr-md"></div>
+        <div class="pointer-events-none absolute bottom-4 left-4 h-6 w-6 border-b border-l border-[#D4AF37]/45 rounded-bl-md"></div>
+        <div class="pointer-events-none absolute bottom-4 right-4 h-6 w-6 border-b border-r border-[#D4AF37]/45 rounded-br-md"></div>
+
+        <!-- En-tête botanique -->
+        <div class="flex flex-col items-center mb-8">
+          <svg class="w-8 h-8 text-[#D4AF37]/85 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+            <path d="M12 21V5" stroke-linecap="round" />
+            <path d="M12 15c-3.5 0-6-2.2-6-6 3.5 0 6 2.2 6 6z" />
+            <path d="M12 11c3.5 0 6-2.2 6-6-3.5 0-6 2.2-6 6z" />
+          </svg>
+          <span class="text-[11px] uppercase tracking-[0.32em] text-[#D4AF37]/75">
+            Pour toi
+          </span>
+        </div>
+
+        <!-- Citation principale -->
+        <blockquote
+          id="letter-quote"
+          class="font-serif text-center text-2xl sm:text-4xl leading-[1.48] sm:leading-[1.45] text-[#F7F3EA] font-normal tracking-wide mx-auto max-w-xl"
+        >
+          « Ce n'est pas seulement ce que tu es qui me touche, c'est ce que je deviens quand je te regarde. Si je devais choisir un endroit où rester, ce serait exactement à la hauteur de ta voix. »
+        </blockquote>
+
+        <!-- Séparateur -->
+        <div class="my-9 flex items-center justify-center gap-4">
+          <span class="h-px w-14 bg-gradient-to-r from-transparent to-[#D4AF37]/60"></span>
+          <span class="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]"></span>
+          <span class="h-px w-14 bg-gradient-to-l from-transparent to-[#D4AF37]/60"></span>
+        </div>
+
+        <!-- Signature -->
+        <footer class="text-center">
+          <p id="letter-signature" class="font-serif italic text-xl sm:text-2xl text-[#D4AF37]">
+            De la part de Princesse
+          </p>
+        </footer>
+      </article>
+
+      <!-- 4. CONTRÔLES INTERACTIFS SUBTILS -->
+      <div class="no-print mt-6 flex flex-wrap items-center justify-center gap-3">
+        <!-- Copier le lien personnalisé -->
+        <button
+          id="copy-link-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/35 bg-[#161616]/90 px-5 py-3 text-xs sm:text-sm font-medium text-[#F4EFE6] transition hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50"
+        >
+          <svg class="w-4 h-4 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="copy-link-label">Copier le lien</span>
+        </button>
+
+        <!-- Répondre -->
+        <button
+          id="open-reply-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-5 py-3 text-xs sm:text-sm font-medium text-[#111111] transition hover:bg-[#E5C76B] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/60"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-linejoin="round" />
+          </svg>
+          <span>Répondre</span>
+        </button>
+
+        <!-- Imprimer / Télécharger la carte -->
+        <button
+          id="print-card-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/35 bg-[#161616]/90 px-5 py-3 text-xs sm:text-sm font-medium text-[#F4EFE6] transition hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50"
+        >
+          <svg class="w-4 h-4 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke-linejoin="round" />
+            <rect x="6" y="14" width="12" height="8" rx="1" />
+          </svg>
+          <span>Imprimer / PDF</span>
+        </button>
+
+        <!-- Refermer l'enveloppe -->
+        <button
+          id="seal-again-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-transparent px-4 py-3 text-xs text-[#CFC8BA]/75 transition hover:border-[#D4AF37]/40 hover:text-[#F4EFE6] focus:outline-none"
+        >
+          <span>Refermer</span>
+        </button>
+      </div>
+
+      <!-- Aperçu discret de la dernière réponse enregistrée localement -->
+      <div
+        id="saved-reply-banner"
+        class="no-print hidden mt-5 mx-auto max-w-xl rounded-2xl border border-[#D4AF37]/25 bg-[#161616]/75 px-5 py-3.5 text-center text-xs sm:text-sm text-[#CFC8BA]"
+      >
+        <span class="text-[#D4AF37] font-medium">Ta réponse préparée :</span>
+        <span id="saved-reply-text" class="ml-1 italic"></span>
+      </div>
+    </section>
+
+    <!-- Notification toast (remplace alert()) -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="no-print pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 opacity-0 rounded-full border border-[#D4AF37]/50 bg-[#181818]/95 px-5 py-2.5 text-xs sm:text-sm text-[#F7F3EA] shadow-2xl transition-all duration-300"
+    ></div>
+  </main>
+
+  <!-- TIROIR / MODALE DE RÉPONSE -->
+  <div
+    id="reply-modal"
+    aria-hidden="true"
+    class="no-print drawer-backdrop fixed inset-0 z-40 hidden items-end sm:items-center justify-center p-0 sm:p-4"
+  >
+    <div
+      id="reply-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reply-title"
+      class="glass-card w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 transition-transform duration-300 translate-y-full sm:translate-y-0"
+    >
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-[#D4AF37]/80">Réaction</p>
+          <h2 id="reply-title" class="font-serif text-2xl text-[#F7F3EA]">Répondre à <span data-sender-label>Princesse</span></h2>
+        </div>
+        <button
+          id="close-reply-btn"
+          type="button"
+          aria-label="Fermer"
+          class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-[#CFC8BA] hover:border-[#D4AF37]/50 hover:text-[#F4EFE6]"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Boutons de réaction rapide -->
+      <div class="grid grid-cols-3 gap-2.5 mb-5" role="group" aria-label="Réactions rapides">
+        <button
+          type="button"
+          data-reaction="Touchée"
+          class="reaction-btn rounded-2xl border border-[#D4AF37]/25 bg-[#111111]/70 px-3 py-3 text-xs sm:text-sm font-medium text-[#F4EFE6] transition hover:border-[#D4AF37]"
+        >
+          Touchée
+        </button>
+        <button
+          type="button"
+          data-reaction="Curieuse"
+          class="reaction-btn rounded-2xl border border-[#D4AF37]/25 bg-[#111111]/70 px-3 py-3 text-xs sm:text-sm font-medium text-[#F4EFE6] transition hover:border-[#D4AF37]"
+        >
+          Curieuse
+        </button>
+        <button
+          type="button"
+          data-reaction="On en parle"
+          class="reaction-btn rounded-2xl border border-[#D4AF37]/25 bg-[#111111]/70 px-3 py-3 text-xs sm:text-sm font-medium text-[#F4EFE6] transition hover:border-[#D4AF37]"
+        >
+          On en parle
+        </button>
+      </div>
+
+      <!-- Note courte optionnelle -->
+      <label for="reply-note" class="block text-xs text-[#CFC8BA]/80 mb-2">
+        Un petit mot (optionnel)
+      </label>
+      <textarea
+        id="reply-note"
+        rows="3"
+        maxlength="240"
+        placeholder="Écris ce que tu ressens en quelques mots..."
+        class="w-full rounded-2xl border border-[#D4AF37]/25 bg-[#111111]/85 px-4 py-3 text-sm text-[#F7F3EA] placeholder-[#CFC8BA]/40 focus:border-[#D4AF37] focus:outline-none"
+      ></textarea>
+
+      <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+        <button
+          id="copy-reply-btn"
+          type="button"
+          class="flex-1 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E5C76B] px-5 py-3 text-sm font-medium text-[#111111] transition hover:opacity-95"
+        >
+          Copier ma réponse
+        </button>
+        <button
+          id="save-reply-btn"
+          type="button"
+          class="rounded-full border border-[#D4AF37]/35 px-5 py-3 text-sm font-medium text-[#F4EFE6] transition hover:border-[#D4AF37]"
+        >
+          Enregistrer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_QUOTE =
+        "Ce n'est pas seulement ce que tu es qui me touche, c'est ce que je deviens quand je te regarde. Si je devais choisir un endroit où rester, ce serait exactement à la hauteur de ta voix.";
+      const DEFAULT_FROM = 'Princesse';
+
+      // Lecture sécurisée des paramètres d'URL (?from=Princesse&msg=...)
+      const params = new URLSearchParams(window.location.search);
+      const rawFrom = (params.get('from') || '').trim();
+      const rawMsg = (params.get('msg') || '').trim();
+
+      const sender = rawFrom ? rawFrom.slice(0, 40) : DEFAULT_FROM;
+      const message = rawMsg ? rawMsg.slice(0, 500) : DEFAULT_QUOTE;
+
+      // Éléments du DOM
+      const envelopeScreen = document.getElementById('envelope-screen');
+      const letterScreen = document.getElementById('letter-screen');
+      const openLetterBtn = document.getElementById('open-letter-btn');
+      const sealAgainBtn = document.getElementById('seal-again-btn');
+      const letterQuote = document.getElementById('letter-quote');
+      const letterSignature = document.getElementById('letter-signature');
+      const senderLabels = document.querySelectorAll('[data-sender-label]');
+
+      const copyLinkBtn = document.getElementById('copy-link-btn');
+      const copyLinkLabel = document.getElementById('copy-link-label');
+      const printCardBtn = document.getElementById('print-card-btn');
+
+      const replyModal = document.getElementById('reply-modal');
+      const replyPanel = document.getElementById('reply-panel');
+      const openReplyBtn = document.getElementById('open-reply-btn');
+      const closeReplyBtn = document.getElementById('close-reply-btn');
+      const reactionBtns = document.querySelectorAll('.reaction-btn');
+      const replyNote = document.getElementById('reply-note');
+      const copyReplyBtn = document.getElementById('copy-reply-btn');
+      const saveReplyBtn = document.getElementById('save-reply-btn');
+      const savedReplyBanner = document.getElementById('saved-reply-banner');
+      const savedReplyText = document.getElementById('saved-reply-text');
+
+      const toast = document.getElementById('toast');
+
+      let selectedReaction = '';
+      let toastTimer = null;
+
+      // Initialisation du contenu
+      letterQuote.textContent = `« ${message} »`;
+      letterSignature.textContent = `De la part de ${sender}`;
+      senderLabels.forEach((el) => {
+        el.textContent = sender;
+      });
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-4');
+        }, 2800);
+      }
+
+      // Copie compatible iframe + fallback
+      function copyText(text, onSuccess) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+          } else {
+            fallbackCopy(text, onSuccess);
+          }
+        } catch (err) {
+          fallbackCopy(text, onSuccess);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          onSuccess();
+        } catch (err) {
+          showToast('Impossible de copier automatiquement.');
+        }
+      }
+
+      // Ouverture fluide de l'enveloppe
+      openLetterBtn.addEventListener('click', () => {
+        envelopeScreen.classList.add('opacity-0', 'scale-95');
+        setTimeout(() => {
+          envelopeScreen.classList.add('hidden');
+          letterScreen.classList.remove('hidden');
+          const card = letterScreen.querySelector('article');
+          card.classList.remove('animate-letter-reveal');
+          void card.offsetWidth;
+          card.classList.add('animate-letter-reveal');
+        }, 260);
+      });
+
+      // Refermer l'enveloppe
+      sealAgainBtn.addEventListener('click', () => {
+        letterScreen.classList.add('hidden');
+        envelopeScreen.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          envelopeScreen.classList.remove('opacity-0', 'scale-95');
+        });
+      });
+
+      // Génération de l'URL partageable encodée
+      function buildShareUrl() {
+        const base = `${window.location.origin}${window.location.pathname}`;
+        const url = new URL(base);
+        url.searchParams.set('from', sender);
+        url.searchParams.set('msg', message);
+        return url.toString();
+      }
+
+      copyLinkBtn.addEventListener('click', () => {
+        const shareUrl = buildShareUrl();
+        copyText(shareUrl, () => {
+          copyLinkLabel.textContent = 'Lien copié';
+          showToast('Lien personnalisé copié dans le presse-papiers.');
+          setTimeout(() => {
+            copyLinkLabel.textContent = 'Copier le lien';
+          }, 2200);
+        });
+      });
+
+      // Impression / export PDF
+      printCardBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      // Gestion du tiroir / modale de réponse
+      function openReplyModal() {
+        replyModal.classList.remove('hidden');
+        replyModal.classList.add('flex');
+        replyModal.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => {
+          replyPanel.classList.remove('translate-y-full');
+        });
+      }
+
+      function closeReplyModal() {
+        replyPanel.classList.add('translate-y-full');
+        setTimeout(() => {
+          replyModal.classList.add('hidden');
+          replyModal.classList.remove('flex');
+          replyModal.setAttribute('aria-hidden', 'true');
+        }, 240);
+      }
+
+      openReplyBtn.addEventListener('click', openReplyModal);
+      closeReplyBtn.addEventListener('click', closeReplyModal);
+
+      replyModal.addEventListener('click', (e) => {
+        if (e.target === replyModal) {
+          closeReplyModal();
+        }
+      });
+
+      reactionBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedReaction = btn.dataset.reaction || '';
+          reactionBtns.forEach((b) => {
+            b.classList.remove('border-[#D4AF37]', 'bg-[#D4AF37]/20', 'text-[#E5C76B]');
+          });
+          btn.classList.add('border-[#D4AF37]', 'bg-[#D4AF37]/20', 'text-[#E5C76B]');
+        });
+      });
+
+      function formatReplySummary() {
+        const note = replyNote.value.trim();
+        if (!selectedReaction && !note) return '';
+        if (selectedReaction && note) return `${selectedReaction} — « ${note} »`;
+        return selectedReaction || `« ${note} »`;
+      }
+
+      copyReplyBtn.addEventListener('click', () => {
+        const summary = formatReplySummary();
+        if (!summary) {
+          showToast('Choisis une réaction ou écris un petit mot.');
+          return;
+        }
+        const full = `Réponse pour ${sender} : ${summary}`;
+        copyText(full, () => {
+          showToast('Réponse copiée, prête à être envoyée.');
+          closeReplyModal();
+        });
+      });
+
+      saveReplyBtn.addEventListener('click', () => {
+        const summary = formatReplySummary();
+        if (!summary) {
+          showToast('Choisis une réaction ou écris un petit mot.');
+          return;
+        }
+        savedReplyText.textContent = summary;
+        savedReplyBanner.classList.remove('hidden');
+        showToast('Réponse enregistrée sur cet appareil.');
+        closeReplyModal();
+      });
+    })();
+  </script>
+</body>
+</html>
