@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pour toi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #111111;
@@ -14,14 +11,9 @@
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.35);
       --text: #f3efe6;
-      --muted: #a69f91;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
@@ -31,17 +23,12 @@
       padding: 24px;
       background: radial-gradient(circle at top, #1d1c19 0%, var(--bg) 65%);
       color: var(--text);
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
+      font-family: Georgia, "Times New Roman", serif;
     }
 
-    .scene {
-      width: 100%;
-      max-width: 520px;
-      text-align: center;
-    }
+    .scene { width: 100%; max-width: 520px; text-align: center; }
+    .hidden { display: none !important; }
 
-    /* Enveloppe scellée */
     .envelope-wrapper {
       cursor: pointer;
       padding: 48px 28px;
@@ -49,12 +36,10 @@
       border-radius: 14px;
       background: linear-gradient(145deg, #1b1a17, #121210);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      transition: transform 0.35s ease, opacity 0.45s ease;
+      transition: transform 0.25s ease, opacity 0.35s ease;
     }
 
-    .envelope-wrapper:hover {
-      transform: translateY(-4px);
-    }
+    .envelope-wrapper:hover { transform: translateY(-3px); }
 
     .seal {
       width: 68px;
@@ -62,81 +47,33 @@
       margin: 0 auto 24px;
       border-radius: 50%;
       border: 1px solid var(--gold);
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.05));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Cormorant Garamond', serif;
       font-size: 28px;
       color: var(--gold);
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.2);
     }
 
-    .envelope-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-
+    .envelope-title { font-size: 28px; font-weight: 500; margin-bottom: 10px; }
     .envelope-sub {
+      font-family: system-ui, -apple-system, sans-serif;
       font-size: 13px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
     }
 
-    /* Carte révélée */
     .letter-card {
-      display: none;
-      opacity: 0;
-      transform: translateY(18px);
       padding: 52px 36px;
       border: 1px solid var(--gold-soft);
       border-radius: 14px;
       background: var(--card-bg);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
-      transition: opacity 0.7s ease, transform 0.7s ease;
     }
 
-    .letter-card.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .ornament {
-      width: 48px;
-      height: 1px;
-      background: var(--gold);
-      margin: 0 auto 28px;
-      opacity: 0.7;
-    }
-
-    .quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 27px;
-      line-height: 1.55;
-      font-style: italic;
-      color: var(--text);
-      margin-bottom: 34px;
-    }
-
-    .signature {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      color: var(--gold);
-      letter-spacing: 0.04em;
-      margin-bottom: 32px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+    .ornament { width: 48px; height: 1px; background: var(--gold); margin: 0 auto 28px; opacity: 0.7; }
+    .quote { font-size: 25px; line-height: 1.55; font-style: italic; margin-bottom: 32px; }
+    .signature { font-size: 20px; color: var(--gold); margin-bottom: 30px; }
 
     button {
       padding: 10px 20px;
@@ -144,60 +81,81 @@
       border: 1px solid var(--gold-soft);
       background: transparent;
       color: var(--text);
-      font-family: 'Inter', sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       font-size: 12px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
 
-    button:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(212, 175, 55, 0.08);
-    }
-
-    /* Impression propre */
-    @media print {
-      body {
-        background: #fff;
-        color: #111;
-      }
-      .envelope-wrapper, .actions {
-        display: none !important;
-      }
-      .letter-card {
-        display: block !important;
-        opacity: 1 !important;
-        transform: none !important;
-        border: 1px solid #d4af37;
-        background: #fff;
-        color: #111;
-        box-shadow: none;
-      }
-      .quote { color: #111; }
-      .signature { color: #8c6d1f; }
-    }
+    button:hover { border-color: var(--gold); color: var(--gold); }
+    .status { margin-top: 12px; font-size: 13px; color: var(--gold); min-height: 18px; }
   </style>
 </head>
 <body>
   <main class="scene">
-    <!-- Étape 1 : Enveloppe -->
-    <section class="envelope-wrapper" id="envelope" onclick="openLetter()">
+    <section class="envelope-wrapper" id="envelope" role="button" tabindex="0" aria-label="Ouvrir le message">
       <div class="seal">P</div>
       <h1 class="envelope-title">Un message vous attend</h1>
       <p class="envelope-sub">Touchez pour ouvrir</p>
     </section>
 
-    <!-- Étape 2 : Lettre -->
-    <section class="letter-card" id="letter">
+    <section class="letter-card hidden" id="letter">
       <div class="ornament"></div>
       <p class="quote" id="messageText">
         « Ce n'est pas seulement ce que tu es qui me touche, c'est ce que je deviens quand je te regarde. Si je devais choisir un endroit où rester, ce serait exactement à la hauteur de ta voix. »
       </p>
       <p class="signature" id="signatureText">De la part de Princesse</p>
       <div class="ornament"></div>
-      <div class="actions">
-        <button onclick="copyLink()">Copier le lien</button>
-        <button onclick="window.print
+      <button type="button" id="copyBtn">Copier le lien</button>
+      <p class="status" id="statusMsg"></p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const customMsg = params.get("msg");
+      const customFrom = params.get("from");
+
+      if (customMsg) {
+        document.getElementById("messageText").textContent = "« " + customMsg + " »";
+      }
+      if (customFrom) {
+        document.getElementById("signatureText").textContent = "De la part de " + customFrom;
+      }
+
+      const envelope = document.getElementById("envelope");
+      const letter = document.getElementById("letter");
+      const copyBtn = document.getElementById("copyBtn");
+      const statusMsg = document.getElementById("statusMsg");
+
+      function revealLetter() {
+        envelope.classList.add("hidden");
+        letter.classList.remove("hidden");
+      }
+
+      envelope.addEventListener("click", revealLetter);
+      envelope.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          revealLetter();
+        }
+      });
+
+      copyBtn.addEventListener("click", function () {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            statusMsg.textContent = "Lien copié.";
+          }).catch(function () {
+            statusMsg.textContent = url;
+          });
+        } else {
+          statusMsg.textContent = url;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
